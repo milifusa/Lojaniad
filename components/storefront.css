@@ -854,3 +854,19 @@ html:has(.sf-product-loading[open]) { overflow: hidden; }
 }
 
 .sf-detail-description { white-space: pre-line; }
+
+.sf-hero-landscape .sf-hero-fallback-roastery {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+.sf-hero-fallback-roastery[data-motion="true"] {
+  animation: sf-fallback-arrival 6s ease both;
+}
+@keyframes sf-fallback-arrival {
+  0%, 61% { opacity: 0; }
+  94%, 100% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sf-hero-fallback-roastery[data-motion="true"] { animation: none; }
+}
