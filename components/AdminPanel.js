@@ -153,12 +153,12 @@ export function AdminPanel({ content }) {
           <p>{products.length} {products.length === 1 ? 'producto' : 'productos'}</p>
         </header>
         <ul className="editor-list" role="list">
-          {products.map(({ id, name, imageUrl, category, size, price }) => (
+          {products.map(({ id, name, imageUrl, category, size, price, status }) => (
             <li key={id} className="editor-list-row">
               <img src={imageUrl} alt="" width="64" height="64" loading="lazy" />
               <div className="editor-list-product">
                 <h3>{name}</h3>
-                <p>{[category, size, price].filter(Boolean).join(' · ')}</p>
+                <p>{[category, size, price, status === 'archived' ? 'Archivado' : ''].filter(Boolean).join(' · ')}</p>
               </div>
               <Link className="editor-edit-link" href={adminProductPath(id)} prefetch={false}
                 aria-label={`Editar ${name}`}>Editar</Link>

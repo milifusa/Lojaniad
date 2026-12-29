@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { productPath } from '@/data/officialCatalog';
+import { isPublishedProduct, productPath } from '@/data/officialCatalog';
 import { ProductVisual } from './ProductVisual';
 
 const cartKey = 'lojanias-cart';
@@ -43,7 +43,7 @@ export function useStoreCart(products) {
 
   const lines = (saved || []).flatMap((line) => {
     const product = products.find(({ id }) => id === line.id);
-    if (!product) return [];
+    if (!product || !isPublishedProduct(product) || product.available === false) return [];
     const price = line.variant
       ? product.variants?.find(([name]) => name === line.variant)?.[1]
       : product.price;
@@ -83,7 +83,7 @@ export function ProductDetails({ product, description, sizes, selectSize, add })
   function addToCart(event) {
     event.preventDefault();
     const units = Number(quantity);
-    if (cents === null || !Number.isSafeInteger(units) || units < 1 || units > 999) return;
+    if (product.available === false || cents === null || !Number.isSafeInteger(units) || units < 1 || units > 999) return;
     add(product.id, variant, units);
     setAdded((previous) => previous + units);
   }
@@ -95,7 +95,7 @@ export function ProductDetails({ product, description, sizes, selectSize, add })
         <p className="sf-kicker">{product.category}</p>
         <h1>{product.name}</h1>
         <strong className="sf-detail-price">{price}</strong>
-        <p>{description}</p>
+        <p className="sf-detail-description">{description}</p>
         {specification && <p className="sf-detail-spec">{specification}</p>}
         <form className="sf-detail-form" onSubmit={addToCart}>
           {sizes.length > 1 && (
@@ -122,7 +122,7 @@ export function ProductDetails({ product, description, sizes, selectSize, add })
             {product.category === 'Servicios de tostaduría' ? 'Cantidad en libras' : 'Cantidad'}
             <input type="number" min="1" max="999" step="1" required value={quantity} onChange={(event) => setQuantity(event.target.value)} />
           </label>
-          <button type="submit" className="sf-button sf-button-amber" disabled={cents === null}>Agregar al carrito</button>
+          <button type="submit" className="sf-button sf-button-amber" disabled={cents === null || product.available === false}>{product.available === false ? 'No disponible' : 'Agregar al carrito'}</button>
         </form>
         <p className="sf-cart-status" role="status">{added > 0 && `Agregado al carrito (${added}).`}</p>
         {added > 0 && <Link href="/carrito" className="sf-text-link">Ver carrito <span aria-hidden="true">↗</span></Link>}

@@ -1,3 +1,5 @@
+import importedCatalog from './importedCatalog.json';
+
 export const officialStore = 'https://lojanias.com';
 
 export function productPath(id) {
@@ -47,7 +49,7 @@ const coconutSizes = [
   ['1 galón', '$75.00 USD'], ['4000 ml', '$82.00 USD']
 ];
 
-export const officialProducts = [
+const originalProducts = [
   ["aceite-de-coco", "Aceite de Coco", "Accesorios", "$2.25 USD", "aceite-de-coco.png", ""],
   ["cafe", "Cafe", "Café Lojanías", "$2.50 USD", "cafe.png", ""],
   ["cafe-400gr", "Cafe 400gr", "Café Lojanías", "$10.00 USD", "cafe-400gr.png", "400 g"],
@@ -80,3 +82,26 @@ export const officialProducts = [
   method: '',
   badge: ''
 }));
+
+export const officialProducts = importedCatalog.map((source) => {
+  const original = originalProducts.find((product) => product.id === source.id);
+  return {
+    ...original,
+    id: source.id,
+    name: source.name,
+    category: source.product_type,
+    price: `$${Number(source.price).toFixed(2)} USD`,
+    imageUrl: source.localImage,
+    productUrl: `${officialStore}/products/${source.slug}`,
+    publishedDescription: source.descriptionText,
+    status: source.status,
+    available: source.is_available,
+    stock: Number(source.stock),
+    size: source.id === 'cafe-molido-500gr' ? '400 g' : original?.size || '',
+    variants: original?.variants || []
+  };
+});
+
+export function isPublishedProduct(product) {
+  return !product.status || product.status === 'active';
+}

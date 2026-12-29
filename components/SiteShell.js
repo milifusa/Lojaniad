@@ -10,7 +10,7 @@ import { StoreHeader } from '@/components/StoreHeader';
 import { useStoreCart } from '@/components/StoreShopping';
 import { cafeMenu } from '@/data/cafeMenu';
 import { coffeeNotes } from '@/data/coffeeNotes';
-import { catalogCategories, officialStore, productPath } from '@/data/officialCatalog';
+import { catalogCategories, isPublishedProduct, officialStore, productPath } from '@/data/officialCatalog';
 import './storefront.css';
 
 const initialContent = getDefaultContent();
@@ -115,7 +115,8 @@ export function SiteShell({ content }) {
     setLoadingProduct(productPath(id));
   }
 
-  const { brand, hero, featuredProducts, story, sensory, quiz, footer, finalCta } = content;
+  const { brand, hero, story, sensory, quiz, footer, finalCta } = content;
+  const featuredProducts = content.featuredProducts.filter(isPublishedProduct);
   const cart = useStoreCart(featuredProducts);
   const spotlight = spotlightIds.map((id) => featuredProducts.find((product) => product.id === id)).filter(Boolean);
   const categories = [...new Set([...catalogCategories.map(({ name }) => name), ...featuredProducts.map(({ category }) => category)])];

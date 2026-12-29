@@ -852,3 +852,5 @@ html:has(.sf-product-loading[open]) { overflow: hidden; }
   }
   .sf-contact-photo { width: min(calc(100% - 16px), 28rem); justify-self: center; margin: .3rem 0; }
 }
+
+.sf-detail-description { white-space: pre-line; }

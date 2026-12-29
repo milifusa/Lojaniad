@@ -112,7 +112,7 @@ export async function saveProduct(_previous, form) {
       image = `${randomBytes(16).toString('hex')}.webp`;
       await put(`product-images/${image}`, photo, { access: 'private', contentType: 'image/webp' });
     }
-    const changes = { name: name.trim(), category, size: size.trim(), price, variants, description: description.trim(), image };
+    const changes = { ...edits.products[id], name: name.trim(), category, size: size.trim(), price, variants, description: description.trim(), image };
     const next = { ...edits, products: { ...edits.products, [id]: changes } };
     await writeEdits(next, etag);
     refresh(productPath(id));
