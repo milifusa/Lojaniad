@@ -491,7 +491,13 @@ button.sf-text-link { padding: 0; border: 0; background: none; color: inherit; c
     padding-block: 2.6rem 5.75rem;
   }
   .sf-hero-copy { max-width: 100%; }
-  .sf-hero-product { position: relative; inset: auto; height: clamp(18rem, 66vw, 28rem); }
+  .sf-hero-product {
+    position: relative;
+    inset: auto;
+    height: clamp(22rem, 90vw, 32rem);
+    width: calc(100% + 1.5rem);
+    margin-inline: -.75rem;
+  }
   .sf-hero-landscape img { object-position: 50% center; }
   .sf-hero::before {
     background: linear-gradient(180deg, var(--sf-wood) 0%, #342015ba 30%, #34201526 64%, #342015ed 100%);
