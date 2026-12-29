@@ -52,7 +52,7 @@ export function HeroScene({ children, footer }) {
           tabIndex={ready ? 0 : undefined}
           aria-label={ready ? productAlt + '. Arrastra o usa las flechas para girar la escena.' : undefined}
         >
-          <img src={animateFallback ? animationSrc : posterSrc} alt={ready ? '' : productAlt} fetchPriority="high" />
+          <img src={animateFallback && !ready ? animationSrc : posterSrc} alt={ready ? '' : productAlt} fetchPriority="high" />
         </figure>
         {footer}
       </div>
