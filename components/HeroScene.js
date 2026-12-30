@@ -13,13 +13,16 @@ export function HeroScene({ children, footer }) {
   const [ready, setReady] = useState(false);
   const [animateFallback, setAnimateFallback] = useState(false);
   const [fallbackNeeded, setFallbackNeeded] = useState(false);
+  const [interactive, setInteractive] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
     let dispose;
+    const mobile = window.matchMedia('(max-width: 768px), (pointer: coarse)').matches;
+    setInteractive(!mobile);
     const fallbackTimer = window.setTimeout(() => {
       if (!cancelled) setFallbackNeeded(true);
-    }, 3500);
+    }, mobile ? 9000 : 3500);
     const sceneReady = (value) => {
       if (cancelled) return;
       setReady(value);
@@ -31,9 +34,11 @@ export function HeroScene({ children, footer }) {
     updateMotion();
     motion.addEventListener('change', updateMotion);
 
-    import('@/lib/hero-scene').then(({ mountHeroScene }) => {
+    const sceneModule = mobile ? import('@/lib/hero-mobile') : import('@/lib/hero-scene');
+    sceneModule.then((module) => {
       if (cancelled) return;
-      dispose = mountHeroScene(canvas.current, product.current, modelSrc, sceneReady);
+      const mount = mobile ? module.mountHeroMobile : module.mountHeroScene;
+      dispose = mount(canvas.current, product.current, modelSrc, sceneReady);
     }).catch(() => {
       if (!cancelled) setFallbackNeeded(true);
     });
@@ -60,8 +65,9 @@ export function HeroScene({ children, footer }) {
           ref={product}
           className="sf-hero-product"
           data-ready={ready}
-          tabIndex={ready ? 0 : undefined}
-          aria-label={ready ? productAlt + '. Arrastra o usa las flechas para girar la escena.' : undefined}
+          data-interactive={interactive && ready}
+          tabIndex={ready && interactive ? 0 : undefined}
+          aria-label={ready ? productAlt + (interactive ? '. Arrastra o usa las flechas para girar la escena.' : '') : undefined}
         >
           <img src={animateFallback && fallbackNeeded && !ready ? animationSrc : posterSrc} alt={ready ? '' : productAlt} fetchPriority="high" />
         </figure>
